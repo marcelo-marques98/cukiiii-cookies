@@ -112,7 +112,7 @@ em { font-style: italic; font-weight: 600; color: var(--dourado); }
 @keyframes pulso { to { visibility: hidden; } }
 
 /* 3. Sabores */
-.sabores { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; margin-top: 36px; }
+.sabores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 36px; }
 .cartao { --acento: var(--caramelo); height: 100%; display: flex; flex-direction: column; overflow: hidden; border-radius: 24px; background: var(--cacau); box-shadow: 0 8px 24px rgba(20, 9, 4, .3); transition: transform .35s, box-shadow .35s; }
 .cartao img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
 .cartao > div { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 22px 22px 24px; }
@@ -186,9 +186,17 @@ details p { padding-bottom: 24px; color: var(--creme-suave); overflow-wrap: anyw
 
 @media (max-width: 559px) {
   .momento .botao, .final .botao, .dupla .botao { width: 100%; }
+  /* Dois sabores lado a lado: cartão mais compacto */
+  .sabores { gap: 10px; margin-top: 28px; }
+  .cartao { border-radius: 18px; }
+  .cartao img { aspect-ratio: 1; }
+  .cartao > div { padding: 14px 11px 11px; }
+  .cartao h3 { font-size: min(4.7vw, 20px); }
+  .cartao p { margin-top: 8px; font-size: 14px; line-height: 1.45; }
+  .cartao .preco { max-width: 8.5em; margin-block: auto 12px; padding-top: 10px; }
+  .cartao .botao { min-height: 46px; margin-top: 0; padding: 8px; font-size: 13px; letter-spacing: .04em; }
 }
 @media (min-width: 560px) {
-  .sabores { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pedido { margin-block: auto; }
 }
 @media (min-width: 900px) {

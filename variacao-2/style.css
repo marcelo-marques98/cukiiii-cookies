@@ -103,7 +103,7 @@ html:not(.cine) .momento:nth-child(2) { display: none; }  /* fala da animação,
 .miudo { margin-top: 22px; font-size: 13px; }
 
 /* 3. Sabores: a foto derrete no cartão */
-.sabores { display: grid; gap: 22px; margin-top: 36px; }
+.sabores { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 36px; }
 .sabores article { display: flex; flex-direction: column; height: 100%; overflow: hidden; border-radius: 24px; background: var(--cacau); box-shadow: 0 8px 24px rgba(20, 9, 4, .3); transition: transform .35s, box-shadow .35s; }
 .sabores img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; -webkit-mask-image: linear-gradient(#000 74%, transparent); mask-image: linear-gradient(#000 74%, transparent); }
 .sabores article > div { position: relative; flex: 1; display: flex; flex-direction: column; margin-top: -26px; padding: 0 22px 24px; }
@@ -180,7 +180,18 @@ details p { padding-bottom: 24px; overflow-wrap: anywhere; }
 .fechar svg { display: block; fill: none; stroke: var(--creme); stroke-width: 1.8; stroke-linecap: round; }
 
 @media (max-width: 899px) { .topo.sem-botao .botao { visibility: hidden; opacity: 0; } }
-@media (max-width: 559px) { .final .botao, .dupla .botao { width: 100%; } }
+@media (max-width: 559px) {
+  .final .botao, .dupla .botao { width: 100%; }
+  /* Dois sabores lado a lado: cartão mais compacto */
+  .sabores { gap: 10px; margin-top: 28px; }
+  .sabores article { border-radius: 18px; }
+  .sabores img { aspect-ratio: 1; }
+  .sabores article > div { margin-top: -9%; padding: 0 11px 11px; }
+  .sabores h3 { font-size: min(4.7vw, 20px); }
+  .sabores p { margin-top: 8px; font-size: 14px; line-height: 1.45; }
+  .sabores .preco { max-width: 8.5em; margin-block: auto 12px; padding-top: 10px; }
+  .sabores .botao { min-height: 46px; margin-top: 0; padding: 8px; font-size: 13px; letter-spacing: .04em; }
+}
 @media (min-width: 560px) {
   .momento .botao { flex: none; padding-inline: 28px; }
   .selos ul { grid-template-columns: repeat(2, auto); justify-content: space-between; }
@@ -189,7 +200,7 @@ details p { padding-bottom: 24px; overflow-wrap: anywhere; }
   .flutuante.visivel { translate: -50% 0; }
 }
 @media (min-width: 700px) {
-  .sabores { grid-template-columns: repeat(2, 1fr); gap: clamp(20px, 2.6vw, 34px); }
+  .sabores { gap: clamp(20px, 2.6vw, 34px); }
 }
 @media (min-width: 900px) {
   body { font-size: 18px; }

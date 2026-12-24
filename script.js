@@ -94,9 +94,11 @@ const CONFIG = {
   const filme = $('.filme');
   const topo = $('.topo');
   const flutuante = $('.flutuante');
+  const sabores = $('.sabores');
   function aoRolar() {
     topo.classList.toggle('cheio', scrollY > 20);
-    flutuante.classList.toggle('visivel', scrollY > filme.offsetHeight - innerHeight * 0.6);
+    // O "Pedir agora" fixo só entra depois dos sabores, para não cobrir os botões "Quero esse"
+    flutuante.classList.toggle('visivel', sabores.getBoundingClientRect().bottom < innerHeight - 110);
   }
   addEventListener('scroll', aoRolar, { passive: true });
   addEventListener('resize', aoRolar);

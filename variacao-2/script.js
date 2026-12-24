@@ -94,12 +94,13 @@ const CONFIG = {
   const filme = $('.filme');
   const topo = $('.topo');
   const flutuante = $('.flutuante');
+  const sabores = $('.sabores');
   const final = $('.final');
   function aoRolar() {
     const depois = scrollY - filme.offsetHeight;
     topo.classList.toggle('cheio', scrollY > 20 && (depois > -80 || !raiz.classList.contains('cine')));
-    // No celular, o "Pedir agora" fica embaixo dos sabores até a chamada final, que tem os próprios botões
-    const embaixo = depois > -innerHeight * 0.6 && final.getBoundingClientRect().top > innerHeight * 0.6;
+    // No celular, o "Pedir agora" fica embaixo da tela entre os sabores e a chamada final, que têm os próprios botões
+    const embaixo = sabores.getBoundingClientRect().bottom < innerHeight - 110 && final.getBoundingClientRect().top > innerHeight * 0.6;
     flutuante.classList.toggle('visivel', embaixo);
     topo.classList.toggle('sem-botao', embaixo);
   }
