@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cukiiii Cookies — Cookies artesanais em Goiânia</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Cookies artesanais recheados em Goiânia: Red Velvet com Ninho, Marshmallow com Nutella, KitKat e Kinder Bueno. Encomendas abertas e lembrancinhas para festas.">
+<meta name="theme-color" content="#2B1A12">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Cukiiii Cookies — Cookies artesanais em Goiânia">
+<meta property="og:description" content="Red Velvet com Ninho, Marshmallow com Nutella, KitKat e Kinder Bueno. Encomendas abertas em Goiânia.">
+<meta property="og:image" content="https://marcelo-marques98.github.io/cukiiii-cookies/variacao-2/assets/compartilhar.jpg">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Nunito+Sans:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Ícones em linha fina, usados com <use> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-coracao" viewBox="0 0 48 48"><path d="M24 40S7 30.500 7 18.800C7 13 11.300 9 16.200 9c3.300 0 6.200 1.800 7.800 4.700C25.600 10.800 28.500 9 31.800 9 36.700 9 41 13 41 18.800 41 30.500 24 40 24 40z"/></symbol>
+  <symbol id="i-celular" viewBox="0 0 48 48"><rect x="14" y="6" width="20" height="36" rx="4.500"/><path d="M21.500 10.500h5M20 26l3 3 6-6.500"/></symbol>
+  <symbol id="i-caixa" viewBox="0 0 48 48"><path d="M7 17l17 7 17-7v17l-17 8-17-8zM24 24v18M7 17l17-8 17 8M15.500 13l17 7.500"/></symbol>
+</svg>
+
+<a class="pular" href="#sabores">Ir para os sabores</a>
+
+<!-- 1. TOPO -->
+<header class="topo">
+  <a class="marca" href="#inicio" aria-label="Cukiiii, voltar ao início"><span aria-hidden="true">Cukiii<i>ı</i></span></a>
+  <a class="botao pequeno" href="#pedir" data-pedir aria-label="Pedir agora">Pedir agora</a>
+</header>
+
+<main>
+
+<!-- 2. FILME: O COOKIE DESMONTA, MONTA E VAI PARA A CAIXA NA ROLAGEM -->
+<section class="filme" id="inicio" aria-label="Do forno para a sua mão">
+  <div class="palco">
+    <img class="fundo" src="assets/fundo.webp" width="640" height="360" alt="">
+    <div class="sombra"></div>
+    <div class="cena">
+      <!-- Imagem parada: aparece sem JavaScript ou com movimento reduzido.
+           Na rolagem, a animação de assets/quadros entra no lugar. -->
+      <img class="reserva" src="assets/cookie-pronto.webp" width="840" height="840" fetchpriority="high" alt="Cookie dourado coberto de Nutella derretida, com pedaços de chocolate meio amargo">
+      <canvas class="quadros" width="840" height="840" role="img" aria-label="O cookie se quebra em camadas, se monta de novo e entra em uma caixa kraft, que se fecha"></canvas>
+      <canvas class="vapor" aria-hidden="true"></canvas>
+      <ul class="camadas" aria-label="Por dentro do Marshmallow com Nutella">
+        <li style="top:22%">Chocolate meio amargo</li>
+        <li style="top:40%">Nutella cremosa</li>
+        <li style="top:58%">Massa macia</li>
+        <li style="top:73%">Marshmallow</li>
+      </ul>
+    </div>
+
+    <div class="momentos">
+      <div class="momento">
+        <p class="acima">Cukiiii · Goiânia</p>
+        <h1>Cookies artesanais, saindo do forno.</h1>
+      </div>
+      <div class="momento">
+        <h2>Marshmallow com Nutella</h2>
+        <p>Massa macia, Nutella cremosa, marshmallow e pedaços de chocolate meio amargo.</p>
+      </div>
+      <div class="momento">
+        <h2>Chocolate <em>derretendo</em> em cada mordida.</h2>
+      </div>
+      <div class="momento">
+        <h2>Peça o seu <em>quentinho</em>.</h2>
+        <div class="botoes">
+          <a class="botao" href="https://www.ifood.com.br/" data-ifood aria-label="Pedir no iFood">Pedir no iFood</a>
+          <a class="botao contorno" href="https://ig.me/m/cukiiiii_cookies" data-insta-conversa aria-label="Encomendar pelo Instagram">Encomendar</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="etapas" aria-hidden="true"><i><b></b></i><span>Montado</span></div>
+  </div>
+</section>
+
+<!-- 3. SABORES -->
+<section class="faixa" id="sabores">
+  <h2>Os mais pedidos da Dora</h2>
+  <ul class="sabores">
+    <li><article class="rosa">
+      <img src="assets/sabor-red-velvet.webp" width="1040" height="780" loading="lazy" alt="Cookie red velvet cortado ao meio, com recheio cremoso branco escorrendo">
+      <div>
+        <h3>Red Velvet com Ninho</h3>
+        <p>Massa macia e delicada, com toque de chocolate e recheio cremoso de Ninho.</p>
+        <p class="preco" data-preco="red-velvet">Consulte o valor no pedido</p>
+        <a class="botao" href="#pedir" data-pedir="Red Velvet com Ninho" aria-label="Quero esse: Red Velvet com Ninho">Quero esse</a>
+      </div>
+    </article></li>
+    <li><article>
+      <img src="assets/sabor-marshmallow-nutella.webp" width="1040" height="780" loading="lazy" alt="Cookie aberto ao meio, com marshmallow esticando e recheio de chocolate com avelã">
+      <div>
+        <h3>Marshmallow com Nutella</h3>
+        <p>Massa macia, Nutella cremosa, marshmallow e pedaços de chocolate meio amargo.</p>
+        <p class="preco" data-preco="marshmallow-nutella">Consulte o valor no pedido</p>
+        <a class="botao contorno" href="#pedir" data-pedir="Marshmallow com Nutella" aria-label="Quero esse: Marshmallow com Nutella">Quero esse</a>
+      </div>
+    </article></li>
+    <li><article>
+      <img src="assets/sabor-kitkat.webp" width="1040" height="780" loading="lazy" alt="Cookie com barrinhas de wafer cobertas de chocolate ao leite">
+      <div>
+        <h3>KitKat</h3>
+        <p>O crocante que todo mundo conhece, dentro de um cookie artesanal recheado.</p>
+        <p class="preco" data-preco="kitkat">Consulte o valor no pedido</p>
+        <a class="botao contorno" href="#pedir" data-pedir="KitKat" aria-label="Quero esse: KitKat">Quero esse</a>
+      </div>
+    </article></li>
+    <li><article>
+      <img src="assets/sabor-kinder-bueno.webp" width="1040" height="780" loading="lazy" alt="Cookie recheado com creme de avelã, com avelãs inteiras ao lado">
+      <div>
+        <h3>Kinder Bueno</h3>
+        <p>Cremosidade de avelã em cada mordida, do forno direto pra você.</p>
+        <p class="preco" data-preco="kinder-bueno">Consulte o valor no pedido</p>
+        <a class="botao contorno" href="#pedir" data-pedir="Kinder Bueno" aria-label="Quero esse: Kinder Bueno">Quero esse</a>
+      </div>
+    </article></li>
+  </ul>
+  <p class="miudo">Fotos ilustrativas.</p>
+</section>
+
+<!-- 4. COMO FUNCIONA -->
+<section class="faixa cacau" id="como-funciona">
+  <h2>Como funciona</h2>
+  <ol class="passos">
+    <li><svg class="icone" aria-hidden="true"><use href="#i-coracao"/></svg><h3>Escolha seus sabores</h3></li>
+    <li><svg class="icone" aria-hidden="true"><use href="#i-celular"/></svg><h3>Peça pelo iFood ou encomende pelo Instagram</h3></li>
+    <li><svg class="icone" aria-hidden="true"><use href="#i-caixa"/></svg><h3>Receba <em>quentinho</em> em Goiânia</h3></li>
+  </ol>
+</section>
+
+<!-- 5. LEMBRANCINHAS -->
+<section class="faixa" id="lembrancinhas">
+  <div class="dupla">
+    <img src="assets/lembrancinhas.webp" width="1100" height="907" loading="lazy" alt="Caixa kraft aberta com um cookie dentro, ao lado de duas caixas fechadas com fita dourada">
+    <div>
+      <h2>Cookie também é presente.</h2>
+      <p>Fazemos cookies para lembrancinhas de festas, empresas e eventos em Goiânia. Monte sua caixinha e surpreenda quem você ama.</p>
+      <a class="botao" href="https://ig.me/m/cukiiiii_cookies" data-orcamento aria-label="Pedir orçamento de lembrancinhas">Pedir orçamento</a>
+    </div>
+  </div>
+</section>
+
+<!-- 6. PROVA SOCIAL -->
+<section class="selos" aria-label="Sobre a Cukiiii">
+  <ul>
+    <li>Artesanal</li>
+    <li>Recheios irresistíveis</li>
+    <li>Encomendas abertas</li>
+    <li>Goiânia</li>
+  </ul>
+</section>
+
+<!-- 7. PERGUNTAS FREQUENTES -->
+<section class="faixa" id="perguntas">
+  <div class="perguntas">
+    <h2>Perguntas frequentes</h2>
+    <div>
+      <details>
+        <summary>Como encomendo?</summary>
+        <p>Chame no Instagram <a href="https://www.instagram.com/cukiiiii_cookies/" data-insta-perfil>@cukiiiii_cookies</a> e conte os sabores e a quantidade. Para pedir na hora, procure Cukiiii_cookies no iFood.</p>
+      </details>
+      <details>
+        <summary>Vocês entregam onde?</summary>
+        <p>Estamos em Goiânia. No iFood, o app mostra se entregamos no seu endereço. Para encomendas, combine a entrega pelo Instagram.</p>
+      </details>
+      <details>
+        <summary>Fazem lembrancinha para festa?</summary>
+        <p>Fazemos, para festas, empresas e eventos. Conte a data e a quantidade pelo Instagram para receber o orçamento.</p>
+      </details>
+      <details>
+        <summary>Quais sabores?</summary>
+        <p>Red Velvet com creme de Ninho, Marshmallow com Nutella e chocolate meio amargo, KitKat e Kinder Bueno.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 8. CHAMADA FINAL -->
+<section class="final" id="pedir">
+  <img src="assets/chamada-final.webp" width="1600" height="1000" loading="lazy" alt="">
+  <div>
+    <h2>Seu dia merece um Cukiiii.</h2>
+    <div class="botoes">
+      <a class="botao" href="https://www.ifood.com.br/" data-ifood aria-label="Pedir no iFood">Pedir no iFood</a>
+      <a class="botao contorno" href="https://ig.me/m/cukiiiii_cookies" data-insta-conversa aria-label="Encomendar pelo Instagram">Encomendar no Instagram</a>
+      <a class="botao zap" data-zap hidden aria-label="Chamar no WhatsApp">Chamar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- 9. RODAPÉ -->
+<footer class="rodape">
+  <p class="marca" aria-hidden="true"><span>Cukiii<i>ı</i></span></p>
+  <div><h3>Cukiiii Cookies</h3><p>Goiânia</p><p data-horario hidden></p></div>
+  <div><h3>Instagram</h3><p><a href="https://www.instagram.com/cukiiiii_cookies/" data-insta-perfil>@cukiiiii_cookies</a></p></div>
+  <div><h3>iFood</h3><p><a href="https://www.ifood.com.br/" data-ifood>Cukiiii_cookies</a></p></div>
+</footer>
+
+<a class="botao flutuante" href="#pedir" data-pedir aria-label="Pedir agora">Pedir agora</a>
+
+<!-- Janela de pedido -->
+<dialog class="pedido" data-lenis-prevent aria-labelledby="pedido-titulo">
+  <button class="fechar" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h2 id="pedido-titulo">Como você quer pedir?</h2>
+  <p class="pedido-sabor" hidden></p>
+  <div class="via">
+    <h3>Pelo iFood</h3>
+    <p>Abra o app e procure por <strong>Cukiiii_cookies</strong>.</p>
+    <div class="botoes">
+      <a class="botao" data-ifood-abrir href="https://www.ifood.com.br/" target="_blank" rel="noopener">Abrir o iFood</a>
+      <button class="botao contorno" type="button" data-copiar="Cukiiii_cookies">Copiar nome</button>
+    </div>
+  </div>
+  <div class="via via-insta">
+    <h3>Por encomenda</h3>
+    <p>Chame a Dora no Instagram <strong>@cukiiiii_cookies</strong>.</p>
+    <div class="botoes">
+      <a class="botao contorno" href="https://ig.me/m/cukiiiii_cookies" data-insta-conversa>Encomendar no Instagram</a>
+      <a class="botao zap" data-zap hidden>Chamar no WhatsApp</a>
+    </div>
+  </div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
+<script src="animacao.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
