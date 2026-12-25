@@ -18,15 +18,19 @@
 
   // ---------- Entrar e primeiro acesso ----------
   let convite = new URLSearchParams(location.hash.slice(1)).get('convite');
+  let emailDoConvite = '';   // preenchido quando o link é de senha nova
 
+  const nomeDoBotao = () => emailDoConvite ? 'Salvar senha' : convite ? 'Criar acesso' : 'Entrar';
   function mostrarEntrada(mensagem) {
-    $('catalogo').hidden = $('menu').hidden = true;
+    $('catalogo').hidden = $('menu').hidden = $('acessos').hidden = true;
     $('entrada').hidden = false;
-    $('entrada-titulo').textContent = convite ? 'Crie seu acesso' : 'Entrar no catálogo';
-    $('entrada-texto').textContent = convite
+    $('entrada-titulo').textContent = emailDoConvite ? 'Crie sua senha nova' : convite ? 'Crie seu acesso' : 'Entrar no catálogo';
+    $('email').readOnly = Boolean(emailDoConvite);
+    if (emailDoConvite) $('email').value = emailDoConvite;
+    $('entrada-texto').textContent = emailDoConvite ? 'Ela passa a valer no lugar da senha antiga.' : convite
       ? 'Escolha o e-mail e a senha que você vai usar para cuidar dos seus doces no site.'
       : 'Use o e-mail e a senha que você criou.';
-    $('entrada-botao').textContent = convite ? 'Criar acesso' : 'Entrar';
+    $('entrada-botao').textContent = nomeDoBotao();
     $('senha').autocomplete = convite ? 'new-password' : 'current-password';
     $('senha-dica').hidden = !convite;
     $('esqueci').hidden = Boolean(convite);
@@ -46,11 +50,12 @@
     const { erro } = await r.json().catch(() => ({}));
     if (erro === 'convite') {
       convite = null;
+      emailDoConvite = '';
       history.replaceState(null, '', location.pathname);
       mostrarEntrada();
       return 'Este link já foi usado ou venceu. Se você já criou o acesso, entre com seu e-mail e senha. Se não, peça um link novo.';
     }
-    return { email: 'Confira o e-mail digitado.', senha: 'Escolha outra senha, com pelo menos 8 caracteres.' }[erro]
+    return { email: 'Confira o e-mail digitado.', senha: 'Escolha outra senha, com pelo menos 8 caracteres.', existe: 'Esse e-mail já tem acesso. Para trocar a senha, peça um link de senha nova.' }[erro]
       || 'Não deu para criar o acesso agora. Tente de novo em alguns minutos.';
   }
 
@@ -67,10 +72,11 @@
       const problema = await criarAcesso(email, senha);
       if (problema) {
         livre();
-        $('entrada-botao').textContent = convite ? 'Criar acesso' : 'Entrar';
+        $('entrada-botao').textContent = nomeDoBotao();
         return erroEm('entrada-erro', problema);
       }
       convite = null;
+      emailDoConvite = '';
       history.replaceState(null, '', location.pathname);
     }
     const { error } = await banco.auth.signInWithPassword({ email, password: senha });
@@ -94,6 +100,7 @@
     $('entrada').hidden = true;
     $('catalogo').hidden = $('menu').hidden = false;
     carregar();
+    abrirAcessos();
   }
 
   async function carregar(aviso = '') {
@@ -285,9 +292,97 @@
     livre();
   });
 
+  // ---------- Acessos (só o master) ----------
+  async function pedirAcessos(corpo) {
+    const { data } = await banco.auth.getSession();
+    try {
+      const r = await fetch(`${BANCO}/functions/v1/acessos`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${data.session?.access_token}` },
+        body: JSON.stringify(corpo)
+      });
+      if (r.ok) return await r.json();
+      if (r.status === 401) return { problema: 'Seu acesso expirou. Saia e entre de novo.' };
+    } catch { return { problema: SEM_REDE }; }
+    return { problema: 'Não deu certo agora. Tente de novo em alguns minutos.' };
+  }
+
+  async function abrirAcessos() {
+    const { data } = await banco.from('admins').select('master').maybeSingle();
+    if (!data?.master) return;
+    $('acessos').hidden = false;
+    listarAcessos();
+  }
+
+  async function listarAcessos() {
+    const { acessos, problema } = await pedirAcessos({ acao: 'listar' });
+    erroEm('acessos-aviso', problema);
+    if (!acessos) return;
+    const dia = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+    $('lista-acessos').replaceChildren(...acessos.map(a => {
+      const li = document.createElement('li');
+      const nome = document.createElement('strong');
+      nome.textContent = a.email;
+      const quando = document.createElement('span');
+      quando.textContent = `${a.master ? 'Você, master. ' : ''}${a.ultimo ? `Entrou pela última vez em ${dia.format(new Date(a.ultimo))}` : 'Ainda não entrou'}`;
+      li.append(nome, quando);
+      const acoes = document.createElement('div');
+      acoes.className = 'acoes';
+      const botao = (texto, classe, fazer) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `simples ${classe}`;
+        b.textContent = texto;
+        b.setAttribute('aria-label', `${texto}: ${a.email}`);
+        b.addEventListener('click', () => fazer(b));
+        acoes.append(b);
+      };
+      botao('Senha nova', '', b => gerarLink(b, { acao: 'senha', id: a.id }, 'Link de senha nova', `Para ${a.email}. Vale uma vez, por 7 dias. A senha atual continua valendo até o link ser usado.`));
+      if (!a.master) botao('Remover', 'perigo', async b => {
+        if (!confirm(`Remover o acesso de ${a.email}? A pessoa deixa de entrar no painel na hora. Os doces continuam no site.`)) return;
+        const livre = ocupado(b, 'Removendo...');
+        const { problema } = await pedirAcessos({ acao: 'remover', id: a.id });
+        livre();
+        if (problema) erroEm('acessos-aviso', problema); else listarAcessos();
+      });
+      li.append(acoes);
+      return li;
+    }));
+  }
+
+  const janelaConvite = $('convite');
+  async function gerarLink(botao, pedido, titulo, texto) {
+    erroEm('acessos-aviso');
+    const livre = ocupado(botao, 'Gerando...');
+    const { codigo, problema } = await pedirAcessos(pedido);
+    livre();
+    if (problema) return erroEm('acessos-aviso', problema);
+    $('convite-titulo').textContent = titulo;
+    $('convite-texto').textContent = texto;
+    $('convite-link').textContent = `${location.origin}${location.pathname}#convite=${codigo}`;
+    $('convite-copiar').textContent = 'Copiar link';
+    $('convite-enviar').hidden = !navigator.share;
+    janelaConvite.showModal();
+  }
+  $('convidar').addEventListener('click', e => gerarLink(e.currentTarget, { acao: 'convidar' }, 'Link de convite', 'Quem abrir cria um acesso para mexer nos doces, então mande só para a pessoa certa. Vale uma vez, por 7 dias.'));
+  $('convite-enviar').addEventListener('click', () => navigator.share({ url: $('convite-link').textContent }).catch(() => {}));
+  $('convite-copiar').addEventListener('click', async e => {
+    const b = e.currentTarget;
+    try { await navigator.clipboard.writeText($('convite-link').textContent); b.textContent = 'Copiado'; }
+    catch { b.textContent = 'Segure o link acima para copiar'; }
+  });
+  $('convite-fechar').addEventListener('click', () => janelaConvite.close());
+
   // ---------- Início ----------
   (async () => {
+    if (convite) {
+      try {
+        const r = await fetch(`${BANCO}/functions/v1/convite`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ codigo: convite, acao: 'ver' }) });
+        if (r.ok) emailDoConvite = (await r.json()).email;
+      } catch { /* sem internet: o aviso aparece ao enviar */ }
+      return mostrarEntrada();
+    }
     const { data } = await banco.auth.getSession();
-    if (data.session && !convite) abrirCatalogo(); else mostrarEntrada();
+    if (data.session) abrirCatalogo(); else mostrarEntrada();
   })();
 }
