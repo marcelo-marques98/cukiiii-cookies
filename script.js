@@ -7,7 +7,7 @@ const CONFIG = {
   ifoodLink: '[confirmar]',   // link da loja: no app do iFood, abra a loja e toque em Compartilhar
   whatsapp: '[confirmar]',    // só números, com 55 e DDD. Os botões verdes só aparecem quando preencher
   horario: '[confirmar]',     // aparece no rodapé
-  precos: {                   // vistos no Instagram: R$ 12,00 / R$ 13,00 / R$ 14,50. Falta saber qual é de cada sabor
+  precos: {                   // reserva: os preços agora vêm do painel. Estes só aparecem se o catálogo não carregar
     'red-velvet': '[confirmar]',
     'marshmallow-nutella': '[confirmar]',
     'kitkat': '[confirmar]',
@@ -66,7 +66,10 @@ const CONFIG = {
   }
 
   if (temJanela) {
-    $$('[data-pedir]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); abrirPedido(a.dataset.pedir); }));
+    document.addEventListener('click', e => {
+      const a = e.target.closest('[data-pedir]');
+      if (a) { e.preventDefault(); abrirPedido(a.dataset.pedir); }
+    });
     $('.fechar').addEventListener('click', () => janela.close());
     janela.addEventListener('click', e => { if (e.target === janela) janela.close(); });
     janela.addEventListener('close', () => lenis?.start());
@@ -219,9 +222,13 @@ const CONFIG = {
     }
 
     // ---------- Entradas suaves ----------
-    gsap.from('.sabores > li', {
-      autoAlpha: 0, y: 24, duration: 0.8, ease: 'power2.out', stagger: 0.08,
-      scrollTrigger: { trigger: '.sabores', start: 'top 82%', once: true }
+    // Os cartões entram depois que o catálogo do painel chega (ver catalogo.js)
+    Promise.resolve(window.CATALOGO).then(() => {
+      if ($('.sabores').children.length) gsap.from('.sabores > li', {
+        autoAlpha: 0, y: 24, duration: 0.8, ease: 'power2.out', stagger: 0.08,
+        scrollTrigger: { trigger: '.sabores', start: 'top 82%', once: true }
+      });
+      ScrollTrigger.refresh();
     });
     $$('.secao h2, .passos li, .dupla > *, .selos li, .final .miolo').forEach(el => {
       gsap.from(el, { autoAlpha: 0, y: 24, duration: 0.8, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
